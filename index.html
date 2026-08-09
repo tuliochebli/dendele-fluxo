@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dendele FC — Fluxo de Caixa da Temporada 2027/28</title>
+<style>
+  :root{
+    color-scheme: light;
+    --navy:#0E2A66; --navy2:#153B8C; --blue:#1E3FBF; --blue-soft:#EAEEFB;
+    --gold:#E8A81C; --gold2:#F5B32B; --gold-soft:#FBF3DC;
+    --page:#F7F8FB; --surface:#FFFFFF; --ink:#0F172A; --sec:#475069; --mut:#7C859C;
+    --grid:#E4E7EF; --hairline:#EDEFF5;
+    --red:#C62F2F; --red-soft:#FBEDED; --green:#1E8E52; --green-soft:#EBF6F0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--page); color:var(--ink); line-height:1.5; font-size:14.5px}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 22px 90px}
+  .serif{font-family:Georgia,"Times New Roman",serif; font-weight:700; letter-spacing:-.01em}
+  .negv{color:var(--red); font-variant-numeric:tabular-nums}
+  .eyebrow{font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+
+  header.hero{background:linear-gradient(180deg,#0A1F4D 0%, var(--navy) 100%); color:#fff; padding:44px 0 36px; border-bottom:4px solid var(--gold2); position:relative; overflow:hidden}
+  header.hero .bigcrest{position:absolute; right:-40px; top:-30px; width:380px; opacity:.07; pointer-events:none}
+  .brandrow{display:flex; align-items:center; gap:16px; margin-bottom:22px}
+  .crest{width:58px; height:66px; flex:none; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+  .brandname .n1{font-size:18px; font-weight:800; letter-spacing:.06em; text-transform:uppercase}
+  .brandname .n2{font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#9FB2E4; margin-top:3px}
+  .hero h1{font-size:clamp(26px,4vw,38px); line-height:1.14; max-width:900px}
+  .hero h1 em{font-style:italic; color:#F4CC55}
+  .hero p.sub{margin-top:14px; max-width:860px; font-size:15px; color:#C4CFEE}
+  .hero .meta{margin-top:18px; font-size:12px; color:#8194C9; border-top:1px solid rgba(255,255,255,.14); padding-top:12px; max-width:860px}
+
+  .controlbar{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--grid)}
+  .controlbar .inner{max-width:1280px; margin:0 auto; padding:10px 22px; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .cblabel{font-size:11px; color:var(--mut); font-weight:700; letter-spacing:.14em; text-transform:uppercase}
+  .spacer{flex:1}
+  .btn{border:1px solid var(--grid); background:var(--surface); color:var(--sec); font:inherit; font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:9px; cursor:pointer; transition:all .15s}
+  .btn:hover{border-color:var(--navy); color:var(--navy)}
+  .btn.primary{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .btn.primary:hover{background:var(--navy2)}
+
+  section{margin-top:46px}
+  .sechead{display:flex; flex-direction:column; gap:6px}
+  h2.sec{font-size:23px}
+  .lead{color:var(--sec); max-width:920px; margin-top:8px; font-size:14px}
+  .card{background:var(--surface); border:1px solid var(--grid); border-radius:12px; padding:22px 24px; box-shadow:0 1px 3px rgba(15,23,42,.05)}
+
+  /* params */
+  .params{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px 24px; margin-top:16px}
+  .param label{font-size:12px; font-weight:600; color:var(--sec); display:block; margin-bottom:6px}
+  .param input{width:100%; font:inherit; font-size:14px; font-weight:600; padding:9px 11px; border:1px solid var(--grid); border-radius:9px; background:var(--page); text-align:right; font-variant-numeric:tabular-nums}
+  .param input:focus{outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
+  .param .note{font-size:11px; color:var(--mut); margin-top:5px}
+  .lockline{display:flex; align-items:center; gap:8px; background:var(--gold-soft); border:1px solid #EAD9A8; border-radius:9px; padding:9px 12px; font-size:12.5px; color:#6B5308; margin-top:16px}
+
+  /* ------- GRADE ------- */
+  .gridwrap{overflow-x:auto; border:1px solid var(--grid); border-radius:12px; margin-top:18px; background:var(--surface); box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  table.cf{border-collapse:collapse; font-size:12.5px; min-width:1180px; width:100%}
+  table.cf th{background:var(--navy); color:#fff; font-weight:600; padding:8px 8px; font-size:11px; letter-spacing:.04em; text-transform:uppercase; text-align:right; white-space:nowrap; position:sticky; top:0}
+  table.cf th:first-child{text-align:left; min-width:245px; position:sticky; left:0; z-index:3}
+  table.cf th:last-child{background:var(--navy2)}
+  table.cf td{padding:3px 4px; border-bottom:1px solid var(--hairline); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  table.cf td.lab{text-align:left; font-weight:600; color:var(--ink); padding-left:10px; display:flex; align-items:center; gap:6px; border-right:1px solid var(--grid); position:sticky; left:0; background:var(--surface); z-index:2; min-width:245px}
+  tr.sum td.lab{background:#F4F6FB} tr.sum.saldo td.lab{background:var(--blue-soft)} tr.sum.acum td.lab{background:var(--green-soft)}
+  table.cf td.tot{font-weight:700; background:#FAFBFE; border-left:1px solid var(--hairline); padding-right:10px}
+  tr.group td{background:var(--blue-soft); color:var(--navy); font-weight:800; font-size:11px; letter-spacing:.12em; text-transform:uppercase; padding:7px 10px; text-align:left; border-top:1px solid var(--grid)}
+  tr.grp-desp td{background:var(--red-soft); color:var(--red)}
+  tr.grp-kl td{background:var(--gold-soft); color:#6B5308}
+  tr.sum td{font-weight:700; background:#F4F6FB; border-top:1.5px solid var(--grid)}
+  tr.sum.saldo td{background:var(--blue-soft)}
+  tr.sum.acum td{background:var(--green-soft)}
+  .cellin{width:76px; font:inherit; font-size:12.5px; padding:5px 6px; border:1px solid transparent; border-radius:6px; background:transparent; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink)}
+  .cellin:hover{border-color:var(--grid); background:var(--page)}
+  .cellin:focus{outline:none; border-color:var(--blue); background:#fff; box-shadow:0 0 0 2px rgba(30,63,191,.15)}
+  .cellin.locked{color:#8A6E12; font-weight:700; pointer-events:none; background:transparent}
+  .rowbtn{border:0; background:transparent; color:var(--mut); cursor:pointer; font-size:12px; padding:2px 4px; border-radius:5px; flex:none}
+  .rowbtn.del:hover{background:var(--red-soft); color:var(--red)}
+  .namein{font:inherit; font-size:12.5px; font-weight:600; color:var(--ink); border:1px solid transparent; border-radius:6px; padding:3px 6px; background:transparent; min-width:150px; flex:1}
+  .namein:hover{border-color:var(--grid); background:var(--page)}
+  .namein:focus{outline:none; border-color:var(--blue); background:#fff}
+  td.addcell{text-align:left !important; padding:6px 10px !important}
+  .addbtn{border:1px dashed var(--blue); background:var(--blue-soft); color:var(--navy); font:inherit; font-size:12px; font-weight:700; padding:5px 14px; border-radius:8px; cursor:pointer}
+  .addbtn:hover{background:#DDE5FA}
+  .rowbtn:hover{background:var(--blue-soft); color:var(--navy)}
+  .gridhint{font-size:12px; color:var(--mut); margin-top:10px}
+
+  /* KPIs */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(178px,1fr)); gap:14px; margin-top:18px}
+  .kpi{background:var(--surface); border:1px solid var(--grid); border-radius:12px; padding:15px 17px; border-top:3px solid var(--navy)}
+  .kpi.goodkpi{border-top-color:var(--green)} .kpi.badkpi{border-top-color:var(--red)}
+  .kpi .lab{font-size:10px; color:var(--mut); text-transform:uppercase; letter-spacing:.09em; font-weight:700; margin-bottom:7px}
+  .kpi .val{font-size:20px; font-weight:700; letter-spacing:-.3px; font-variant-numeric:tabular-nums}
+  .kpi .delta{font-size:11.5px; margin-top:4px; color:var(--sec)}
+  .neg{color:var(--red)} .pos{color:var(--green)}
+
+  .chart{margin-top:14px}
+  .chart svg{width:100%; height:auto; display:block}
+  .chart rect{transition:opacity .15s}
+  .chart rect:hover{opacity:.85}
+  .charttitle{font-size:14px; font-weight:700; margin-top:18px}
+  .chartnote{font-size:12px; color:var(--mut); margin-top:8px}
+  .legend{display:flex; gap:16px; font-size:12.5px; color:var(--sec); margin-top:10px; flex-wrap:wrap}
+  .legend .it{display:flex; align-items:center; gap:6px}
+  .sw{width:12px; height:12px; border-radius:3px; display:inline-block}
+  #tooltip{position:fixed; pointer-events:none; background:var(--ink); color:#fff; font-size:12px; padding:8px 11px; border-radius:8px; opacity:0; transition:opacity .12s; z-index:99; max-width:250px; box-shadow:0 8px 24px rgba(15,23,42,.35)}
+  #tooltip b{color:#F4CC55}
+
+  .concl{background:var(--navy); color:#fff; border-radius:12px; padding:26px 28px; margin-top:24px; border-top:3px solid var(--gold)}
+  .concl .eyebrow{margin-bottom:8px}
+  .concl h3{font-size:19px; margin-bottom:10px}
+  .concl p{font-size:14px; color:#DDE4F6}
+  .concl p+p{margin-top:8px; color:#AFBDE4}
+  footer{margin-top:60px; font-size:12px; color:var(--mut); border-top:1px solid var(--grid); padding-top:16px}
+
+  /* ---------- login / nuvem ---------- */
+  #gate{position:fixed; inset:0; z-index:200; background:linear-gradient(180deg,#0A1F4D 0%, #0E2A66 100%); display:flex; align-items:center; justify-content:center; padding:20px}
+  .gatecard{background:#fff; border-radius:14px; padding:34px 36px; max-width:420px; width:100%; box-shadow:0 20px 60px rgba(0,0,0,.45); border-top:4px solid var(--gold2); text-align:center}
+  .gatecard .crest{width:72px; height:84px; margin:0 auto 14px; display:block}
+  .gatecard h1{font-size:20px; margin-bottom:4px}
+  .gatecard .sub{font-size:13px; color:var(--sec); margin-bottom:20px}
+  .gatecard label{display:block; text-align:left; font-size:12px; font-weight:700; color:var(--sec); margin:12px 0 5px}
+  .gatecard input{width:100%; font:inherit; font-size:15px; padding:11px 13px; border:1px solid var(--grid); border-radius:9px; background:var(--page)}
+  .gatecard input:focus{outline:2px solid var(--blue); border-color:var(--blue)}
+  .gatecard button{width:100%; margin-top:20px; font:inherit; font-size:15px; font-weight:700; padding:12px; border:0; border-radius:9px; background:var(--navy); color:#fff; cursor:pointer}
+  .gatecard button:hover{background:var(--navy2)}
+  .gatecard .err{color:var(--red); font-size:13px; margin-top:12px; min-height:18px; font-weight:600}
+  .gatecard .foot{font-size:11px; color:var(--mut); margin-top:16px}
+  #saveStatus{font-size:12px; font-weight:600; color:var(--sec); display:flex; align-items:center; gap:6px}
+  #saveStatus .dot{width:8px; height:8px; border-radius:50%; background:var(--mut)}
+  #saveStatus.ok .dot{background:var(--green)} #saveStatus.saving .dot{background:var(--gold2)} #saveStatus.err .dot{background:var(--red)}
+  @media print{
+    .controlbar, .rowbtn{display:none !important}
+    body{background:#fff}
+    header.hero{padding:20px 0}
+    .card, .gridwrap{box-shadow:none}
+    section{margin-top:24px}
+  }
+</style>
+</head>
+<body>
+<div id="tooltip"></div>
+<div id="gate">
+  <div class="gatecard">
+    <svg class="crest" viewBox="0 0 100 116" aria-hidden="true">
+      <path d="M50 3 L91 11 L91 62 C91 88 73 104 50 113 C27 104 9 88 9 62 L9 11 Z" fill="#0D2B66" stroke="#F5B32B" stroke-width="4"/>
+      <path d="M50 11 L83 17 L83 60 C83 81 68 95 50 104 C32 95 17 81 17 60 L17 17 Z" fill="#2453C6"/>
+      <path d="M20 36 C11 28 13 17 24 13 C21 21 25 28 32 32 Z" fill="#F5B32B"/>
+      <path d="M80 36 C89 28 87 17 76 13 C79 21 75 28 68 32 Z" fill="#F5B32B"/>
+      <path d="M31 34 C31 26 40 21 50 21 C60 21 69 26 69 34 C69 44 65 50 61 55 L61 65 C61 75 56 81 50 81 C44 81 39 75 39 65 L39 55 C35 50 31 44 31 34 Z" fill="#0D2B66"/>
+      <circle cx="42" cy="42" r="2.6" fill="#F5B32B"/><circle cx="58" cy="42" r="2.6" fill="#F5B32B"/>
+      <ellipse cx="50" cy="70" rx="8.5" ry="6.5" fill="#2453C6"/>
+      <rect x="41" y="87" width="18" height="12" rx="2.5" fill="#1BA35A"/>
+      <path d="M50 88.5 L57.5 93 L50 97.5 L42.5 93 Z" fill="#F5B32B"/>
+    </svg>
+    <h1 class="serif">Dendele FC — Fluxo de Caixa</h1>
+    <div class="sub">Área restrita da diretoria financeira. Os lançamentos são salvos automaticamente na nuvem para todo o time.</div>
+    <form id="gateForm">
+      <label for="g-name">Seu nome (aparece no histórico)</label>
+      <input id="g-name" type="text" autocomplete="name" placeholder="ex.: Head Financeiro">
+      <label for="g-pw">Senha de acesso</label>
+      <input id="g-pw" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      <button type="submit">Entrar</button>
+      <div class="err" id="gateErr"></div>
+    </form>
+    <div class="foot">Temporada 2027/28 · Kings League Brazil</div>
+  </div>
+</div>
+
+<header class="hero">
+  <svg class="bigcrest" viewBox="0 0 100 116" aria-hidden="true">
+    <path d="M50 3 L91 11 L91 62 C91 88 73 104 50 113 C27 104 9 88 9 62 L9 11 Z" fill="none" stroke="#F5B32B" stroke-width="2"/>
+    <path d="M20 36 C11 28 13 17 24 13 C21 21 25 28 32 32 Z" fill="#F5B32B"/>
+    <path d="M80 36 C89 28 87 17 76 13 C79 21 75 28 68 32 Z" fill="#F5B32B"/>
+    <path d="M31 34 C31 26 40 21 50 21 C60 21 69 26 69 34 C69 44 65 50 61 55 L61 65 C61 75 56 81 50 81 C44 81 39 75 39 65 L39 55 C35 50 31 44 31 34 Z" fill="#F5B32B"/>
+  </svg>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="brandrow">
+      <svg class="crest" viewBox="0 0 100 116" aria-hidden="true">
+        <path d="M50 3 L91 11 L91 62 C91 88 73 104 50 113 C27 104 9 88 9 62 L9 11 Z" fill="#0D2B66" stroke="#F5B32B" stroke-width="4"/>
+        <path d="M50 11 L83 17 L83 60 C83 81 68 95 50 104 C32 95 17 81 17 60 L17 17 Z" fill="#2453C6"/>
+        <path d="M20 36 C11 28 13 17 24 13 C21 21 25 28 32 32 Z" fill="#F5B32B"/>
+        <path d="M80 36 C89 28 87 17 76 13 C79 21 75 28 68 32 Z" fill="#F5B32B"/>
+        <path d="M31 34 C31 26 40 21 50 21 C60 21 69 26 69 34 C69 44 65 50 61 55 L61 65 C61 75 56 81 50 81 C44 81 39 75 39 65 L39 55 C35 50 31 44 31 34 Z" fill="#0D2B66"/>
+        <circle cx="42" cy="42" r="2.6" fill="#F5B32B"/><circle cx="58" cy="42" r="2.6" fill="#F5B32B"/>
+        <ellipse cx="50" cy="70" rx="8.5" ry="6.5" fill="#2453C6"/>
+        <circle cx="46.5" cy="70" r="1.6" fill="#0D2B66"/><circle cx="53.5" cy="70" r="1.6" fill="#0D2B66"/>
+        <rect x="41" y="87" width="18" height="12" rx="2.5" fill="#1BA35A"/>
+        <path d="M50 88.5 L57.5 93 L50 97.5 L42.5 93 Z" fill="#F5B32B"/>
+      </svg>
+      <div class="brandname">
+        <div class="n1">Dendele FC</div>
+        <div class="n2">Diretoria Financeira · Kings League Brazil</div>
+      </div>
+    </div>
+    <div class="eyebrow">Documento de trabalho · Fluxo de caixa · Temporada 2027/28</div>
+    <h1 class="serif" style="margin-top:10px">Fluxo de caixa do clube: <em>preencha, acompanhe e feche a conta</em></h1>
+    <p class="sub">Documento para o head financeiro lançar, mês a mês, as receitas e os custos do Dendele FC — folha de atletas, comissão técnica, administrativo, extras e todas as linhas de receita. As obrigações com a Kings League já estão lançadas e travadas: <b style="color:#F4CC55">license fee de R$ 1,2 milhão por temporada</b>, pago 50% em dezembro/2027 e 50% em julho/2028 (quitação é condição para inscrição em 2028/29). Totais, saldo, caixa acumulado e indicadores calculam sozinhos.</p>
+    <div class="meta">Premissas contratuais: proposta consolidada Kings League Brazil + comentários da negociação · fim do Mínimo Garantido em jun/2027 · valores em R$ · elaborado em ago/2026</div>
+  </div>
+</header>
+
+<div class="controlbar"><div class="inner">
+  <span class="cblabel">Fluxo de caixa 2027/28</span>
+  <span id="saveStatus"><span class="dot"></span><span id="saveTxt">conectando…</span></span>
+  <div class="spacer"></div>
+  <button class="btn" id="fillBtn">Recarregar premissas Kings League</button>
+  <button class="btn" id="clearBtn">Limpar lançamentos</button>
+  <button class="btn" id="csvBtn">Exportar CSV</button>
+  <button class="btn primary" id="printBtn">Imprimir / PDF</button>
+</div></div>
+
+<div class="wrap">
+
+<!-- ============ 01 PARÂMETROS ============ -->
+<section id="s-param">
+  <div class="sechead">
+    <span class="eyebrow">01 · Parâmetros da temporada</span>
+    <h2 class="sec serif">Antes de lançar: caixa inicial e obrigações fixas</h2>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="params">
+      <div class="param">
+        <label for="p-saldo">Saldo de caixa em 1º/jul/2027</label>
+        <input id="p-saldo" type="text" value="0">
+        <div class="note">Caixa disponível na virada da temporada. Alimenta a linha de acumulado.</div>
+      </div>
+      <div class="param">
+        <label for="p-fee">License fee anual — Kings League</label>
+        <input id="p-fee" type="text" value="1.200.000">
+        <div class="note">Lançado automaticamente conforme o cronograma ao lado.</div>
+      </div>
+      <div class="param">
+        <label for="p-sched">Cronograma do fee</label>
+        <select id="p-sched" style="width:100%; font:inherit; font-size:13.5px; font-weight:600; padding:9px 11px; border:1px solid var(--grid); border-radius:9px; background:var(--page)">
+          <option value="dezjul" selected>50% dez/27 + 50% jul/28 (acordado nos comentários)</option>
+          <option value="fim">100% ao fim da temporada — jun/28 (redação atual da proposta)</option>
+        </select>
+        <div class="note">A versão consolidada diz apenas “payable by the end of each season” — o parcelamento dez/jul acordado não foi escrito. Compare os dois cenários de caixa.</div>
+      </div>
+      <div class="param">
+        <label for="p-aud">Auditoria + salary cap (rateio anual)</label>
+        <input id="p-aud" type="text" value="30.000">
+        <div class="note">Lançado automaticamente em jun/28. Benchmark: G&A da Liga em 25/26 foi €600 mil (R$ ~3,7 mi); com rateio proporcional à participação dos clubes (0,5–1,5%), R$ 30 mil é premissa confortável.</div>
+      </div>
+      <div class="param">
+        <label for="p-enc">Encargos sobre folha (%)</label>
+        <input id="p-enc" type="text" value="0">
+        <div class="note">Se preenchido, calcula encargos sobre as três linhas de salários. Deixe 0 para lançar manualmente.</div>
+      </div>
+    </div>
+    <div class="lockline">🔒 As linhas da Kings League ficam travadas na grade e seguem o contrato: fee em duas parcelas (dez e jul) e auditoria em junho. Alterar os valores acima atualiza os lançamentos.</div>
+  </div>
+</section>
+
+<!-- ============ 02 BENCHMARK KL ============ -->
+<section id="s-bench">
+  <div class="sechead">
+    <span class="eyebrow">02 · Benchmark Kings League 25/26</span>
+    <h2 class="sec serif">O que a Liga realizou — e o que isso calibra aqui</h2>
+  </div>
+  <p class="lead">Números reais da Kings League Brazil na temporada 25/26 (documento confidencial da Liga, em € mil; convertidos a R$ ao câmbio de referência de 6,20). Eles servem de benchmark para as linhas compartilhadas com a Liga nesta grade: os repasses de digital, merchandising e ticketing foram dimensionados a partir do “Other revenue” realizado, e o rateio de auditoria a partir do G&A.</p>
+  <div class="tblwrap" style="margin-top:16px"><table>
+    <tr><th style="width:26%">Linha (SS 25/26)</th><th class="r">€ mil</th><th class="r">R$ mi (@6,20)</th><th style="width:44%">Leitura para o Dendele</th></tr>
+    <tr><td class="lab">Sponsorships</td><td class="r">9.107</td><td class="r">56,5</td><td>Patrocínios da própria Liga — <b>sem rev-share</b> para os clubes (registro da negociação).</td></tr>
+    <tr><td class="lab">Other revenue</td><td class="r">1.251</td><td class="r">7,8</td><td>Ticketing, merch e digital — é a base real dos pools que passam a ser divididos: premissa de split 40/30/30 → por clube (÷10): <b>bilheteria ~R$ 155 mil</b> (50%), <b>digital ~R$ 140 mil</b> (60%), <b>merch técnico ~R$ 140 mil</b> (50%). Já lançados na grade.</td></tr>
+    <tr class="hl"><td class="lab">Receita total</td><td class="r">10.359</td><td class="r">64,2</td><td>Base 25/26 ainda sem venda separada de direitos de mídia — o pool de mídia da grade (R$ 600 mil/clube) segue premissa própria até o RFP.</td></tr>
+    <tr><td class="lab">Ops costs (arena, produção, competição)</td><td class="r negv">(5.854)</td><td class="r negv">(36,3)</td><td>Custeados pela Liga — o clube não rateia operação de arena/broadcast no modelo definitivo.</td></tr>
+    <tr><td class="lab">Other COGS (MG, premiação, fees)</td><td class="r negv">(3.325)</td><td class="r negv">(20,6)</td><td>Inclui o Mínimo Garantido e prêmios pagos aos clubes em 25/26 — linha que desaparece para a Liga quando o MG acaba e o fee começa.</td></tr>
+    <tr><td class="lab">Workforce + CAC + G&A</td><td class="r negv">(2.396)</td><td class="r negv">(14,9)</td><td>Do G&A (€600 mil) sai o benchmark do rateio de auditoria/salary cap — nossa premissa de R$ 30 mil/ano é confortável.</td></tr>
+    <tr class="hl2"><td class="lab">EBITDA</td><td class="r negv">(3.129)</td><td class="r negv">(19,4)</td><td><b>A Liga operou no vermelho em 25/26.</b> Risco de contraparte: exigir enforcement dos repasses (relatórios trimestrais, penalidades, kick-out) ganha ainda mais peso.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 03 GRADE ============ -->
+<section id="s-grade">
+  <div class="sechead">
+    <span class="eyebrow">03 · Lançamentos</span>
+    <h2 class="sec serif">Grade de fluxo de caixa — jul/2027 a jul/2028</h2>
+  </div>
+  <p class="lead">A grade abre preenchida com as premissas negociadas com a Kings League — troque qualquer célula pelos números reais do clube (aceita “150000”, “150.000” ou “150,5”). O botão ⇥ replica o valor de jul/27 para todos os meses; vermelho indica valor negativo; a coluna Total soma o ciclo completo.</p>
+  <div class="gridwrap"><table class="cf" id="cfTable"></table></div>
+  <p class="gridhint">A grade vem lançada com as premissas aprovadas + benchmark KL 25/26: patrocínios de R$ 2,625 mi em 4 parcelas; repasses da Liga de R$ 880 mil (mídia R$ 600 mil em dez/jun por premissa própria; digital R$ 140 mil e merch técnico R$ 140 mil calibrados pelo “Other revenue” real da Liga); bilheteria de R$ 155 mil (benchmark); hospitality de R$ 50 mil/mês; folha de R$ 230 mil/mês (atletas 150 + comissão 40 + administrativo 20 + operação 20). Ajuste qualquer célula com os números reais — “Recarregar premissas Kings League” restaura este preenchimento.</p>
+</section>
+
+<!-- ============ 03 PAINEL ============ -->
+<section id="s-kpi">
+  <div class="sechead">
+    <span class="eyebrow">04 · Painel do CFO</span>
+    <h2 class="sec serif">Indicadores da temporada</h2>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <p class="chartnote" id="kpiNote"></p>
+</section>
+
+<!-- ============ 04 GRÁFICOS ============ -->
+<section id="s-charts">
+  <div class="sechead">
+    <span class="eyebrow">05 · Visualização</span>
+    <h2 class="sec serif">Caixa e estrutura de custos</h2>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="charttitle" style="margin-top:0">Saldo mensal e caixa acumulado</div>
+    <div class="chart" id="chartFluxo"></div>
+    <div class="legend">
+      <span class="it"><span class="sw" style="background:#1E3FBF"></span>Saldo positivo</span>
+      <span class="it"><span class="sw" style="background:#C62F2F"></span>Saldo negativo</span>
+      <span class="it"><span class="sw" style="background:#0F172A;height:3px;border-radius:2px;width:18px"></span>Caixa acumulado (com saldo inicial)</span>
+    </div>
+    <div class="charttitle">Para onde vai o dinheiro — total do ciclo por categoria</div>
+    <div class="chart" id="chartDesp"></div>
+    <div class="charttitle">De onde vem — receitas do ciclo por linha</div>
+    <div class="chart" id="chartRec"></div>
+  </div>
+</section>
+
+<!-- ============ 05 PARECER ============ -->
+<section id="s-parecer">
+  <div class="concl">
+    <div class="eyebrow">06 · Leitura automática</div>
+    <h3 class="serif">Parecer do fluxo</h3>
+    <p id="conclP1"></p>
+    <p id="conclP2"></p>
+  </div>
+</section>
+
+<!-- ============ 07 CHECKLIST ============ -->
+<section id="s-check">
+  <div class="sechead">
+    <span class="eyebrow">07 · Checklist da proposta consolidada</span>
+    <h2 class="sec serif">O que está no papel — e o que ficou só na negociação</h2>
+  </div>
+  <p class="lead">Revisão da versão consolidada da proposta (PDF sem comentários) contra o que foi acordado na rodada de comentários entre os clubes e a Liga. Antes de assinar, tudo que está marcado como “só acordado” ou “ausente” precisa entrar na redação final.</p>
+  <div class="tblwrap" style="margin-top:16px"><table>
+    <tr><th style="width:34%">Item</th><th style="width:14%">Status no texto</th><th>O que fazer</th></tr>
+    <tr><td class="lab">Fee de R$ 1,2 mi/temporada a partir de 27/28</td><td>✅ No texto</td><td>Redação diz “payable by the end of each season”. O parcelamento acordado (50% dez + 50% jul) <b>não foi escrito</b> — alinhar a redação ou assumir pagamento único em jun/28 (use o seletor da seção 01 para comparar o efeito no caixa).</td></tr>
+    <tr><td class="lab">Quitação do fee como condição de inscrição na temporada seguinte</td><td>⚠️ Só acordado</td><td>Estava nos comentários (proposta do próprio clube); ausente do texto. Incluir na cláusula 1.2.</td></tr>
+    <tr><td class="lab">Teto de dedução do MG em 26/27 (R$ 600 mil)</td><td>❌ Ausente</td><td>O texto mantém a dedução “com base em tabela de custos pré-aprovada”, mas <b>sem o teto de R$ 600 mil acordado</b> e sem a tabela anexada. Anexar tabela por propriedade e o teto — é a proteção mais valiosa da transição.</td></tr>
+    <tr><td class="lab">Reajuste anual do fee (YoY)</td><td>❌ Sem índice nem teto</td><td>“Jointly define” mantém o custo fixo em aberto. Propor índice objetivo com teto (ex.: IPCA + 2 p.p.).</td></tr>
+    <tr><td class="lab">Reajuste dos prêmios de 28/29 em diante = YoY do fee</td><td>⚠️ Só acordado</td><td>Texto diz apenas “will discuss”. Escrever a indexação acordada.</td></tr>
+    <tr><td class="lab">Relatórios financeiros trimestrais bilaterais</td><td>⚠️ Parcial</td><td>Acordou-se reporte nos dois sentidos; o texto prevê Liga→Clubes. Ajustar (e observar que a matriz de penalidades já cita “League and Clubs”).</td></tr>
+    <tr><td class="lab">Pagamento do fee na matriz de obrigações e penalidades</td><td>❌ Ausente</td><td>A própria Liga pediu essa inclusão nos comentários; a Tabela 3 não a traz. Incluir com prazo de cura.</td></tr>
+    <tr><td class="lab">Comitês (5 workstreams com 2 representantes por clube)</td><td>⚠️ Divergente</td><td>Texto mantém “Competitions, Media, Revenue, Team Relations, Communications”; o acordado foi Product/Marketing, Competition, Media Rights, Commercial e Finance/Reporting com 2 reps por comitê. Harmonizar.</td></tr>
+    <tr><td class="lab">Assento no board para representante dos clubes</td><td>✅ No texto</td><td><b>Favorável:</b> o texto concede o assento sem o gatilho de participação mínima (a Liga chegou a pedir ≥5% coletivo). Não reabrir o ponto.</td></tr>
+    <tr><td class="lab">Salary cap: sign-off dos clubes nas regras + custeio proporcional do fiscal</td><td>⚠️ Só acordado</td><td>Texto prevê só “independent third-party oversight”. Escrever o sign-off e o rateio (nosso benchmark: R$ 30 mil/ano é confortável).</td></tr>
+    <tr><td class="lab">Exclusividade limitada a copycats + aprovação em 15 dias úteis</td><td>✅ No texto</td><td>Ok. Operacional: criar fluxo interno para pedidos de participação em torneios/projetos externos do Dendele.</td></tr>
+    <tr><td class="lab">Final garantida em arena 10.000+</td><td>✅ No texto</td><td>Upside direto de bilheteria e hospitality — refletido nos benchmarks desta grade.</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  Fluxo de caixa do Dendele FC — temporada 2027/28 (primeiro ciclo sem Mínimo Garantido). Obrigações Kings League conforme proposta consolidada e comentários da negociação: license fee de R$ 1,2 mi/temporada (50% dez + 50% jul; quitação é condição de inscrição), auditoria e salary cap rateados. Modelo de referência: planilha “Simulação KLB Modelo Definitivo (v3)”. Documento de trabalho — não substitui a contabilidade oficial do clube.
+</footer>
+</div>
+
+<script>
+"use strict";
+const MESES = ["jul/27","ago/27","set/27","out/27","nov/27","dez/27","jan/28","fev/28","mar/28","abr/28","mai/28","jun/28","jul/28"];
+const N = 13;
+const PARC4 = [1,4,7,10]; // ago, nov, fev, mai
+
+/* ---------- linhas fixas ---------- */
+const ROWS = [
+  {sponsorAnchor:true},
+  {group:"Repasses da Liga (contratuais)", cls:""},
+  {k:"repMidia", lab:"Mídia e direitos digitais — 50% ÷ clubes", type:"rec"},
+  {k:"repDig",   lab:"Inventário digital centralizado — 60% ÷ clubes", type:"rec"},
+  {k:"repMerch", lab:"Merchandising técnico — 50%", type:"rec"},
+  {k:"repTick",  lab:"Ticketing — 50% da bilheteria", type:"rec"},
+  {group:"Receitas próprias e prêmios", cls:""},
+  {k:"hosp",     lab:"Hospitality (CT e vestiário)", type:"rec"},
+  {k:"led",      lab:"LED — 2 minutos por jogo", type:"rec"},
+  {k:"merchCas", lab:"Merchandising casual — 90%", type:"rec"},
+  {k:"premCopa", lab:"Premiação — Copa", type:"rec"},
+  {k:"premSplit",lab:"Premiação — Split", type:"rec"},
+  {k:"outR",     lab:"Outras receitas", type:"rec"},
+  {group:"Despesas do clube", cls:"grp-desp"},
+  {k:"salAtl", lab:"Salários — atletas", type:"desp"},
+  {k:"salCom", lab:"Salários — comissão técnica", type:"desp"},
+  {k:"salAdm", lab:"Salários — administrativo e operação", type:"desp"},
+  {k:"enc",    lab:"Encargos e benefícios s/ folha", type:"desp", auto:"enc"},
+  {k:"bichos", lab:"Premiações internas (bichos)", type:"desp"},
+  {k:"viag",   lab:"Viagens e logística", type:"desp"},
+  {k:"ct",     lab:"CT, instalações e materiais", type:"desp"},
+  {k:"mkt",    lab:"Marketing e produção de conteúdo", type:"desp"},
+  {k:"jur",    lab:"Jurídico, contábil e seguros", type:"desp"},
+  {k:"extra",  lab:"Extras e imprevistos", type:"desp"},
+  {group:"Obrigações Kings League (travadas)", cls:"grp-kl"},
+  {k:"fee",    lab:"License fee — Kings League", type:"kl", locked:true},
+  {k:"aud",    lab:"Auditoria + salary cap (jun)", type:"kl", locked:true},
+];
+const DATA_KEYS = ROWS.filter(r=>r.k).map(r=>r.k);
+
+/* ---------- estado ---------- */
+let P = { saldo0:0, fee:1200000, aud:30000, encPct:0, sched:"dezjul" };
+let D = {};
+let SP = [];   // patrocínios: [{name, vals:Array(N)}]
+function zero(){ const o={}; DATA_KEYS.forEach(k=> o[k]=Array(N).fill(0)); return o; }
+function spRow(name, annual){
+  const vals = Array(N).fill(0);
+  if(annual) PARC4.forEach(i=> vals[i] = annual/4);
+  return {name, vals};
+}
+function defaultSponsors(){
+  return [
+    spRow("Frente da camisa — master (a contratar)", 1200000),
+    spRow("Costas — upper back (a contratar)", 375000),
+    spRow("Ombros — pacote 2 (a contratar)", 375000),
+    spRow("Manga (a contratar)", 225000),
+    spRow("Shorts (a contratar)", 225000),
+    spRow("Kit de treino (a contratar)", 225000),
+  ];
+}
+function baseScenario(){
+  const o = zero();
+  const put = (k, idx, v) => idx.forEach(i => o[k][i] += v);
+  // Repasses da Liga — benchmark KL 25/26 (Other revenue €1,251M ≈ R$ 7,8M @6,20)
+  put("repMidia", [5,11], 300000);                 // mídia 600k — premissa própria (RFP a concluir)
+  put("repDig", [3,6,9,11], 35000);                // digital ≈ 140k/clube (pool ~R$2,3M × 60% ÷ 10)
+  for(let i=0;i<12;i++) o["repMerch"][i] += 140000/12;  // merch técnico ≈ 140k/clube
+  put("repTick", [2,3,4,5,6,7,8,9,10], 155000/9);  // ticketing ≈ 155k/clube
+  // Receitas próprias
+  for(let i=0;i<12;i++){ o["hosp"][i] += 400000/12; o["led"][i] += 200000/12; o["merchCas"][i] += 22500/12; }
+  // Despesas (total R$ 230 mil/mês)
+  for(let i=0;i<N;i++){
+    o["salAtl"][i] = 150000; o["salCom"][i] = 40000; o["salAdm"][i] = 20000;
+    o["viag"][i] = 8000; o["ct"][i] = 5000; o["mkt"][i] = 4000; o["jur"][i] = 3000;
+  }
+  return o;
+}
+
+/* ---------- formatos ---------- */
+const nf = new Intl.NumberFormat("pt-BR", {maximumFractionDigits:0});
+function brl(v){ const a = Math.abs(Math.round(v)); return (v<0?"−":"") + "R$ " + nf.format(a); }
+function brlS(v){
+  const a = Math.abs(v), sig = v<0?"−":"";
+  if(a>=1e6) return sig + (a/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1}) + " mi";
+  return sig + Math.round(a/1e3) + " mil";
+}
+function fmtCell(v){ return v ? nf.format(Math.round(v)) : ""; }
+function parseNum(s){
+  if(s == null) return 0;
+  const v = parseFloat(String(s).replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",","."));
+  return isNaN(v) ? 0 : v;
+}
+function pct(v){ return (v*100).toLocaleString("pt-BR",{maximumFractionDigits:1}) + "%"; }
+
+/* ---------- cálculo ---------- */
+function compute(){
+  D.fee = Array(N).fill(0);
+  if(P.sched === "fim"){ D.fee[11] = P.fee; } else { D.fee[5] = P.fee/2; D.fee[12] = P.fee/2; }
+  D.aud = Array(N).fill(0); D.aud[11] = P.aud;
+  if(P.encPct > 0){
+    D.enc = MESES.map((_,i)=> (D.salAtl[i]+D.salCom[i]+D.salAdm[i]) * P.encPct/100);
+  }
+  const recKeys = ROWS.filter(r=>r.type==="rec").map(r=>r.k);
+  const despKeys = ROWS.filter(r=>r.type==="desp").map(r=>r.k);
+  const spTot = MESES.map((_,i)=> SP.reduce((a,s)=>a+s.vals[i],0));
+  const totR = MESES.map((_,i)=> spTot[i] + recKeys.reduce((a,k)=>a+D[k][i],0));
+  const totD = MESES.map((_,i)=> despKeys.reduce((a,k)=>a+D[k][i],0));
+  const totK = MESES.map((_,i)=> D.fee[i]+D.aud[i]);
+  const saldo = MESES.map((_,i)=> totR[i]-totD[i]-totK[i]);
+  const acum = []; saldo.reduce((a,v,i)=> (acum[i]=a+v, acum[i]), P.saldo0);
+  const sum = arr => arr.reduce((a,b)=>a+b,0);
+  const folha = sum(D.salAtl)+sum(D.salCom)+sum(D.salAdm)+sum(D.enc);
+  return { totR, totD, totK, saldo, acum, spTot,
+    patTot:sum(spTot), receitaTot:sum(totR), despTot:sum(totD), klTot:sum(totK), resultado:sum(saldo),
+    folha, worst:Math.min(...acum), fim:acum[N-1], firstNeg: acum.findIndex(v=>v<0) };
+}
+
+/* ---------- grade ---------- */
+function rowButtons(kind, id){
+  if(kind === "sp")
+    return `<button class="rowbtn" data-sprep="${id}" title="Replicar o valor de jul/27 para todos os meses">⇥</button>` +
+           `<button class="rowbtn" data-sp4="${id}" title="Redistribuir o total da linha em 4 parcelas (ago · nov · fev · mai)">4p</button>` +
+           `<button class="rowbtn del" data-spdel="${id}" title="Remover este patrocínio">✕</button>`;
+  return `<button class="rowbtn" data-rep="${id}" title="Replicar o valor de jul/27 para todos os meses">⇥</button>`;
+}
+function buildGrid(){
+  const t = document.getElementById("cfTable");
+  let h = `<tr><th>Linha</th>` + MESES.map(m=>`<th>${m}</th>`).join("") + `<th>Total</th></tr>`;
+  ROWS.forEach(r=>{
+    if(r.sponsorAnchor){
+      h += `<tr class="group"><td colspan="${N+2}">Patrocínios do clube — um contrato por linha (clique no nome para renomear)</td></tr>`;
+      SP.forEach((s,si)=>{
+        h += `<tr><td class="lab"><input class="namein" data-spname="${si}" value="${s.name.replace(/"/g,"&quot;")}" aria-label="Nome do patrocínio">${rowButtons("sp",si)}</td>`;
+        for(let i=0;i<N;i++)
+          h += `<td><input class="cellin" data-sp="${si}" data-i="${i}" value="${fmtCell(s.vals[i])}" inputmode="decimal" aria-label="${s.name} — ${MESES[i]}"></td>`;
+        h += `<td class="tot" data-sptot="${si}"></td></tr>`;
+      });
+      h += `<tr><td class="addcell" colspan="${N+2}"><button class="addbtn" id="addSp">＋ Adicionar patrocínio</button></td></tr>`;
+      return;
+    }
+    if(r.group){ h += `<tr class="group ${r.cls}"><td colspan="${N+2}">${r.group}</td></tr>`; return; }
+    const lockedRow = r.locked || (r.auto==="enc" && P.encPct>0);
+    h += `<tr data-k="${r.k}"><td class="lab">${r.lab}` +
+      (lockedRow ? ` <span title="linha automática">🔒</span>` : ` ${rowButtons("fx", r.k)}`) + `</td>`;
+    for(let i=0;i<N;i++)
+      h += `<td><input class="cellin${lockedRow?" locked":""}" data-k="${r.k}" data-i="${i}" value="${fmtCell(D[r.k][i])}" ${lockedRow?"tabindex='-1' readonly":""} inputmode="decimal" aria-label="${r.lab} — ${MESES[i]}"></td>`;
+    h += `<td class="tot" data-tot="${r.k}"></td></tr>`;
+  });
+  h += `<tr class="sum"><td class="lab">TOTAL PATROCÍNIOS</td>${MESES.map((_,i)=>`<td data-s="sp-${i}"></td>`).join("")}<td class="tot" data-s="sp-T"></td></tr>`;
+  h += `<tr class="sum"><td class="lab">TOTAL DE ENTRADAS</td>${MESES.map((_,i)=>`<td data-s="totR-${i}"></td>`).join("")}<td class="tot" data-s="totR-T"></td></tr>`;
+  h += `<tr class="sum"><td class="lab">TOTAL DE SAÍDAS (clube + Kings)</td>${MESES.map((_,i)=>`<td data-s="totS-${i}"></td>`).join("")}<td class="tot" data-s="totS-T"></td></tr>`;
+  h += `<tr class="sum saldo"><td class="lab">SALDO DO MÊS</td>${MESES.map((_,i)=>`<td data-s="sal-${i}"></td>`).join("")}<td class="tot" data-s="sal-T"></td></tr>`;
+  h += `<tr class="sum acum"><td class="lab">CAIXA ACUMULADO</td>${MESES.map((_,i)=>`<td data-s="ac-${i}"></td>`).join("")}<td class="tot" data-s="ac-T"></td></tr>`;
+  t.innerHTML = h;
+
+  t.querySelectorAll(".cellin:not(.locked)").forEach(inp=>{
+    inp.addEventListener("change", ()=>{
+      const i = +inp.dataset.i;
+      if(inp.dataset.sp !== undefined){ SP[+inp.dataset.sp].vals[i] = parseNum(inp.value); inp.value = fmtCell(SP[+inp.dataset.sp].vals[i]); }
+      else { D[inp.dataset.k][i] = parseNum(inp.value); inp.value = fmtCell(D[inp.dataset.k][i]); }
+      renderAll(false);
+    });
+    inp.addEventListener("focus", ()=> inp.select());
+  });
+  t.querySelectorAll("[data-spname]").forEach(inp=>{
+    inp.addEventListener("change", ()=>{ SP[+inp.dataset.spname].name = inp.value || "Patrocínio"; renderAll(false); });
+  });
+  t.querySelectorAll("[data-rep]").forEach(b=> b.addEventListener("click", ()=>{
+    const k = b.dataset.rep; for(let i=1;i<N;i++) D[k][i] = D[k][0]; renderAll(true);
+  }));
+  t.querySelectorAll("[data-sprep]").forEach(b=> b.addEventListener("click", ()=>{
+    const s = SP[+b.dataset.sprep]; for(let i=1;i<N;i++) s.vals[i] = s.vals[0]; renderAll(true);
+  }));
+  t.querySelectorAll("[data-sp4]").forEach(b=> b.addEventListener("click", ()=>{
+    const s = SP[+b.dataset.sp4]; const tot = s.vals.reduce((a,v)=>a+v,0);
+    s.vals = Array(N).fill(0); PARC4.forEach(i=> s.vals[i] = tot/4); renderAll(true);
+  }));
+  t.querySelectorAll("[data-spdel]").forEach(b=> b.addEventListener("click", ()=>{
+    SP.splice(+b.dataset.spdel,1); renderAll(true);
+  }));
+  const add = document.getElementById("addSp");
+  if(add) add.addEventListener("click", ()=>{
+    SP.push(spRow("Novo patrocínio — nome da marca", 0)); renderAll(true);
+    const last = document.querySelector(`[data-spname="${SP.length-1}"]`);
+    if(last){ last.focus(); last.select(); }
+  });
+}
+function refreshGridValues(m){
+  const t = document.getElementById("cfTable");
+  DATA_KEYS.forEach(k=>{
+    const tot = D[k].reduce((a,b)=>a+b,0);
+    const el = t.querySelector(`[data-tot="${k}"]`);
+    if(el) el.textContent = tot ? nf.format(Math.round(tot)) : "—";
+  });
+  SP.forEach((s,si)=>{
+    const el = t.querySelector(`[data-sptot="${si}"]`);
+    if(el) el.textContent = s.vals.some(v=>v) ? nf.format(Math.round(s.vals.reduce((a,b)=>a+b,0))) : "—";
+  });
+  ["fee","aud","enc"].forEach(k=>{
+    t.querySelectorAll(`input[data-k="${k}"]`).forEach(inp=>{
+      if(inp.classList.contains("locked")) inp.value = fmtCell(D[k][+inp.dataset.i]);
+    });
+  });
+  const set = (sel, v) => {
+    const el = t.querySelector(`[data-s="${sel}"]`);
+    if(!el) return;
+    el.innerHTML = v<0 ? `<span class="negv">${nf.format(Math.round(v))}</span>` : (v ? nf.format(Math.round(v)) : "—");
+  };
+  MESES.forEach((_,i)=>{
+    set(`sp-${i}`, m.spTot[i]);
+    set(`totR-${i}`, m.totR[i]);
+    set(`totS-${i}`, -(m.totD[i]+m.totK[i]));
+    set(`sal-${i}`, m.saldo[i]);
+    set(`ac-${i}`, m.acum[i]);
+  });
+  set("sp-T", m.patTot); set("totR-T", m.receitaTot);
+  set("totS-T", -(m.despTot+m.klTot));
+  set("sal-T", m.resultado); set("ac-T", m.fim);
+}
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById("tooltip");
+function bindTips(root){
+  root.querySelectorAll("[data-tip]").forEach(el=>{
+    el.addEventListener("mousemove", e=>{
+      tip.innerHTML = el.dataset.tip; tip.style.opacity = 1;
+      const x = Math.min(e.clientX+14, window.innerWidth-260);
+      tip.style.left = x+"px"; tip.style.top = (e.clientY+14)+"px";
+    });
+    el.addEventListener("mouseleave", ()=> tip.style.opacity = 0);
+  });
+}
+
+/* ---------- gráficos ---------- */
+const VBW = 1000;
+const BLUE="#1E3FBF", GOLD="#E8A81C", NAVY="#0D2B66", RED="#C62F2F", GREEN="#1E8E52",
+      INKC="#0F172A", MUTC="#7C859C", GRIDC="#E4E7EF", BASEC="#C6CCDB";
+function svgOpen(h){ return `<svg viewBox="0 0 ${VBW} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">`; }
+function niceMax(v){ const p = Math.pow(10, Math.floor(Math.log10(Math.abs(v)||1))); return Math.ceil(v/p)*p; }
+
+function renderFluxo(m){
+  const H = 320, padL = 74, padR = 16, padT = 18, padB = 46;
+  const iw = VBW-padL-padR, ih = H-padT-padB;
+  const all = m.saldo.concat(m.acum);
+  let mx = niceMax(Math.max(...all,0)*1.15)||100000, mn = Math.min(...all,0); mn = mn<0 ? -niceMax(-mn*1.15) : 0;
+  const y = v => padT + (mx-v)/(mx-mn||1)*ih;
+  const xC = i => padL + (i+.5)*iw/N;
+  const bw = iw/N*0.56;
+  let s = svgOpen(H);
+  for(let i=0;i<=5;i++){ const v = mn+(mx-mn)*i/5, yy=y(v);
+    s += `<line x1="${padL}" x2="${VBW-padR}" y1="${yy}" y2="${yy}" stroke="${GRIDC}"/>`;
+    s += `<text x="${padL-8}" y="${yy+4}" text-anchor="end" font-size="11.5" fill="${MUTC}">${brlS(v)}</text>`; }
+  s += `<line x1="${padL}" x2="${VBW-padR}" y1="${y(0)}" y2="${y(0)}" stroke="${BASEC}" stroke-width="1.5"/>`;
+  m.saldo.forEach((v,i)=>{
+    const y0 = y(Math.max(v,0)), hh = Math.abs(y(v)-y(0));
+    s += `<rect x="${xC(i)-bw/2}" y="${y0}" width="${bw}" height="${Math.max(hh,1)}" rx="3" fill="${v>=0?BLUE:RED}"
+      data-tip="<b>${MESES[i]}</b><br>Entradas: ${brl(m.totR[i])}<br>Saídas: ${brl(-(m.totD[i]+m.totK[i]))}<br><b>Saldo: ${brl(v)}</b><br>Caixa: ${brl(m.acum[i])}"/>`;
+  });
+  s += `<polyline points="${m.acum.map((v,i)=>`${xC(i)},${y(v)}`).join(" ")}" fill="none" stroke="${INKC}" stroke-width="2.2"/>`;
+  m.acum.forEach((v,i)=>{
+    s += `<circle cx="${xC(i)}" cy="${y(v)}" r="4.4" fill="${v<0?RED:INKC}" stroke="#fff" stroke-width="1.6"
+      data-tip="<b>${MESES[i]}</b><br>Caixa acumulado: <b>${brl(v)}</b>"/>`;
+  });
+  MESES.forEach((mm,i)=>{ s += `<text x="${xC(i)}" y="${H-24}" text-anchor="middle" font-size="11" fill="${MUTC}" transform="rotate(-32 ${xC(i)} ${H-24})">${mm}</text>`; });
+  s += "</svg>";
+  const host = document.getElementById("chartFluxo"); host.innerHTML = s; bindTips(host);
+}
+function hbars(hostId, items, color, totalRef){
+  const flt = items.filter(l=>l[1]>0).sort((a,b)=>b[1]-a[1]);
+  const host = document.getElementById(hostId);
+  if(!flt.length){ host.innerHTML = `<p class="chartnote">Sem lançamentos ainda — preencha a grade acima.</p>`; return; }
+  const H = flt.length*32 + 16, labW = 340;
+  const mx = niceMax(Math.max(...flt.map(l=>l[1]))*1.28);
+  let s = svgOpen(H);
+  flt.forEach((l,i)=>{
+    const yy = 8 + i*32, bw = (l[1]/mx)*(VBW-labW-130);
+    const nm = l[0].length > 44 ? l[0].slice(0,42)+"…" : l[0];
+    s += `<text x="${labW-10}" y="${yy+14}" text-anchor="end" font-size="12.5" fill="${INKC}">${nm}</text>`;
+    s += `<rect x="${labW}" y="${yy}" width="${Math.max(bw,1.5)}" height="20" rx="3" fill="${color}"
+      data-tip="<b>${l[0]}</b><br>${brl(l[1])} no ciclo<br>${pct(l[1]/(totalRef||1))} do total"/>`;
+    s += `<text x="${labW+Math.max(bw,1.5)+8}" y="${yy+14}" font-size="12" fill="${MUTC}">${brlS(l[1])} · ${pct(l[1]/(totalRef||1))}</text>`;
+  });
+  s += "</svg>";
+  host.innerHTML = s; bindTips(host);
+}
+
+/* ---------- KPIs ---------- */
+function renderKpis(m){
+  const wr = m.receitaTot>0 ? m.folha/m.receitaTot : 0;
+  const k = [
+    ["Entradas do ciclo", brl(m.receitaTot), "patrocínios " + brlS(m.patTot) + " (" + (m.receitaTot>0?pct(m.patTot/m.receitaTot):"—") + ")", ""],
+    ["Saídas do ciclo", brl(-(m.despTot+m.klTot)), `clube ${brlS(m.despTot)} + Kings ${brlS(m.klTot)}`, ""],
+    ["Resultado do ciclo", brl(m.resultado), m.receitaTot>0 ? "margem de " + pct(m.resultado/m.receitaTot) : "lance as receitas", m.resultado>=0?"goodkpi":"badkpi"],
+    ["Folha / Receita", m.receitaTot>0 ? pct(wr) : "—", "folha total " + brlS(m.folha) + (m.receitaTot>0 ? (wr>0.7 ? " · acima do teto saudável (70%)" : " · dentro do teto saudável (≤70%)") : ""), m.receitaTot>0 ? (wr>0.7?"badkpi":"goodkpi") : ""],
+    ["Pior momento do caixa", brl(m.worst), m.firstNeg>=0 ? "fura o zero em " + MESES[m.firstNeg] : "caixa não fura o zero", m.worst<0?"badkpi":"goodkpi"],
+    ["Caixa ao fim do ciclo (jul/28)", brl(m.fim), "inclui saldo inicial de " + brl(P.saldo0), m.fim>=0?"goodkpi":"badkpi"],
+  ];
+  document.getElementById("kpis").innerHTML = k.map(x=>
+    `<div class="kpi ${x[3]}"><div class="lab">${x[0]}</div><div class="val ${String(x[1]).startsWith("−")?"neg":""}">${x[1]}</div><div class="delta">${x[2]}</div></div>`).join("");
+  document.getElementById("kpiNote").textContent =
+    `Obrigações Kings League no ciclo: ${brl(m.klTot)} (fee ${brl(P.fee)} ${P.sched==="fim"?"em jun/28 (fim da temporada)":"em dez/27 e jul/28"} + auditoria ${brl(P.aud)} em jun/28). Referência de mercado: folha ≤ 70% da receita.`;
+}
+
+/* ---------- parecer ---------- */
+function renderConcl(m){
+  const p1 = document.getElementById("conclP1"), p2 = document.getElementById("conclP2");
+  if(m.receitaTot === 0 && m.despTot === 0){
+    p1.textContent = "Lance as receitas e os custos na grade acima para gerar o parecer automático do fluxo.";
+    p2.textContent = "As obrigações com a Kings League já estão consideradas: R$ " + nf.format(P.fee) + " de fee e R$ " + nf.format(P.aud) + " de auditoria.";
+    return;
+  }
+  const wr = m.receitaTot>0 ? m.folha/m.receitaTot : 0;
+  const semContrato = SP.filter(s=>/a contratar|novo patrocínio/i.test(s.name) && s.vals.some(v=>v));
+  p1.innerHTML = `O ciclo 2027/28 soma <b>${brl(m.receitaTot)}</b> de entradas (${brl(m.patTot)} em ${SP.length} linha${SP.length===1?"":"s"} de patrocínio, ${pct(m.receitaTot>0?m.patTot/m.receitaTot:0)} do total) contra <b>${brl(m.despTot+m.klTot)}</b> de saídas (${brl(m.despTot)} de operação + ${brl(m.klTot)} Kings League), fechando com resultado de <b style="color:${m.resultado<0?"#F0A9A9":"#F4CC55"}">${brl(m.resultado)}</b>` +
+    (m.receitaTot>0 ? ` e folha em ${pct(wr)} da receita${wr>0.7?" — acima do teto saudável de 70%":""}.` : ".") +
+    (semContrato.length ? ` <b>${semContrato.length} linha${semContrato.length===1?" segue":"s seguem"} sem contrato assinado</b> (${brl(semContrato.reduce((a,s)=>a+s.vals.reduce((x,y)=>x+y,0),0))} em risco comercial).` : "");
+  p2.innerHTML = (m.worst<0
+    ? `Atenção ao caixa: o acumulado fura o zero${m.firstNeg>=0 ? " em <b>" + MESES[m.firstNeg] + "</b>" : ""} e o pior momento chega a <b>${brl(m.worst)}</b> — provisione capital de giro ou antecipe recebíveis antes desse mês. `
+    : `O caixa não fura o zero no ciclo (pior momento: ${brl(m.worst)}). `) +
+    `A temporada termina com <b>${brl(m.fim)}</b> em caixa` + (P.sched==="fim" ? ` — com o fee integral (${brl(P.fee)}) saindo em jun/28, conforme a redação atual da proposta.` : ` — lembrando que a 2ª parcela do fee (${brl(P.fee/2)}) sai em jul/28 e a quitação é condição para inscrever o time em 2028/29.`);
+}
+
+/* ---------- render geral ---------- */
+function renderAll(rebuild){
+  if(typeof scheduleSave === "function") scheduleSave();
+  const m = compute();
+  if(rebuild) buildGrid();
+  refreshGridValues(m);
+  renderKpis(m);
+  renderFluxo(m);
+  const recItems = SP.map(s=>["🤝 " + s.name, s.vals.reduce((a,b)=>a+b,0)])
+    .concat(ROWS.filter(r=>r.type==="rec").map(r=>[r.lab, D[r.k].reduce((a,b)=>a+b,0)]));
+  const despItems = ROWS.filter(r=>r.type==="desp").map(r=>[r.lab, D[r.k].reduce((a,b)=>a+b,0)])
+    .concat([["Obrigações Kings League (fee + auditoria)", m.klTot]]);
+  hbars("chartDesp", despItems, RED, m.despTot+m.klTot);
+  hbars("chartRec", recItems, BLUE, m.receitaTot);
+  renderConcl(m);
+}
+
+/* ---------- parâmetros ---------- */
+function bindParam(id, key){
+  const el = document.getElementById(id);
+  el.addEventListener("change", ()=>{
+    P[key] = parseNum(el.value);
+    el.value = key==="encPct" ? P[key] : nf.format(P[key]);
+    renderAll(true);
+  });
+}
+bindParam("p-saldo","saldo0"); bindParam("p-fee","fee"); bindParam("p-aud","aud"); bindParam("p-enc","encPct");
+document.getElementById("p-sched").addEventListener("change", e=>{ P.sched = e.target.value; renderAll(true); });
+
+/* ---------- botões ---------- */
+document.getElementById("fillBtn").addEventListener("click", ()=>{ D = baseScenario(); SP = defaultSponsors(); renderAll(true); });
+document.getElementById("clearBtn").addEventListener("click", ()=>{ D = zero(); SP = [spRow("Novo patrocínio — nome da marca", 0)]; renderAll(true); });
+document.getElementById("printBtn").addEventListener("click", ()=> window.print());
+document.getElementById("csvBtn").addEventListener("click", ()=>{
+  const m = compute();
+  const esc = s => `"${String(s).replace(/"/g,'""')}"`;
+  let csv = ["Linha;" + MESES.join(";") + ";Total"];
+  csv.push(esc("PATROCÍNIOS DO CLUBE"));
+  SP.forEach(s=>{
+    const vals = s.vals.map(v=>Math.round(v));
+    csv.push([esc(s.name), ...vals, vals.reduce((a,b)=>a+b,0)].join(";"));
+  });
+  ROWS.forEach(r=>{
+    if(r.sponsorAnchor) return;
+    if(r.group){ csv.push(esc(r.group.toUpperCase())); return; }
+    const vals = D[r.k].map(v=>Math.round(v));
+    csv.push([esc(r.lab), ...vals, vals.reduce((a,b)=>a+b,0)].join(";"));
+  });
+  csv.push(["TOTAL PATROCINIOS", ...m.spTot.map(v=>Math.round(v)), Math.round(m.patTot)].join(";"));
+  csv.push(["TOTAL ENTRADAS", ...m.totR.map(v=>Math.round(v)), Math.round(m.receitaTot)].join(";"));
+  csv.push(["TOTAL SAIDAS", ...MESES.map((_,i)=>-Math.round(m.totD[i]+m.totK[i])), -Math.round(m.despTot+m.klTot)].join(";"));
+  csv.push(["SALDO DO MES", ...m.saldo.map(v=>Math.round(v)), Math.round(m.resultado)].join(";"));
+  csv.push(["CAIXA ACUMULADO", ...m.acum.map(v=>Math.round(v)), Math.round(m.fim)].join(";"));
+  const blob = new Blob(["﻿"+csv.join("\n")], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "fluxo_caixa_dendele_2027-28.csv";
+  a.click(); URL.revokeObjectURL(a.href);
+});
+
+
+/* ================= NUVEM (Supabase) ================= */
+const SUPA_URL = "https://calavhpdsuodaiktiihx.supabase.co";
+const SUPA_KEY = "sb_publishable_MTJD_JE8_x7NHY_hO3FIxg_IFae0t2w";
+let PW = null, EDITOR = "", lastRemoteTs = null, dirty = false, saveTimer = null, suppressSave = false;
+
+async function rpc(fn, args){
+  const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json", "apikey":SUPA_KEY, "Authorization":"Bearer "+SUPA_KEY},
+    body: JSON.stringify(args)
+  });
+  if(!r.ok){
+    const t = await r.text();
+    throw new Error(t.includes("senha_invalida") ? "senha_invalida" : "http_"+r.status);
+  }
+  return r.json();
+}
+function setStatus(cls, txt){
+  const el = document.getElementById("saveStatus");
+  el.className = cls; document.getElementById("saveTxt").textContent = txt;
+}
+function snapshot(){ return {v:1, P, D, SP}; }
+function applyRemote(data){
+  suppressSave = true;
+  try{
+    if(data.P) P = Object.assign({saldo0:0, fee:1200000, aud:30000, encPct:0, sched:"dezjul"}, data.P);
+    if(data.D){ const z = zero(); Object.keys(z).forEach(k=>{ if(Array.isArray(data.D[k])) z[k] = data.D[k].slice(0,N).concat(Array(Math.max(0,N-data.D[k].length)).fill(0)); }); D = z; }
+    if(Array.isArray(data.SP)) SP = data.SP.map(s=>({name:String(s.name||"Patrocínio"), vals:(Array.isArray(s.vals)?s.vals.slice(0,N):[]).concat(Array(Math.max(0,N-(s.vals||[]).length)).fill(0)).map(v=>+v||0)}));
+    document.getElementById("p-saldo").value = nf.format(P.saldo0);
+    document.getElementById("p-fee").value = nf.format(P.fee);
+    document.getElementById("p-aud").value = nf.format(P.aud);
+    document.getElementById("p-enc").value = P.encPct;
+    document.getElementById("p-sched").value = P.sched;
+    renderAll(true);
+  } finally { suppressSave = false; }
+}
+function scheduleSave(){
+  if(suppressSave || !PW) return;
+  dirty = true;
+  setStatus("saving", "alterações pendentes…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(doSave, 1200);
+}
+async function doSave(){
+  if(!PW) return;
+  try{
+    setStatus("saving", "salvando…");
+    const ts = await rpc("dendele_save", {pw:PW, payload:snapshot(), editor:EDITOR||null});
+    lastRemoteTs = ts; dirty = false;
+    setStatus("ok", "salvo às " + new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + (EDITOR?" · "+EDITOR:""));
+  }catch(e){
+    setStatus("err", "erro ao salvar — tentando de novo…");
+    clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 4000);
+  }
+}
+async function pollRemote(){
+  if(!PW || dirty) return;
+  try{
+    const res = await rpc("dendele_load", {pw:PW});
+    if(res && res.updated_at && res.updated_at !== lastRemoteTs){
+      lastRemoteTs = res.updated_at;
+      applyRemote(res.data);
+      setStatus("ok", "atualizado às " + new Date(res.updated_at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + (res.updated_by?" · por "+res.updated_by:""));
+    }
+  }catch(e){ /* silencioso */ }
+}
+async function unlock(pw, name){
+  const res = await rpc("dendele_load", {pw});   // valida a senha no servidor
+  PW = pw; EDITOR = (name||"").trim().slice(0,40);
+  try{ sessionStorage.setItem("dd_pw", pw); sessionStorage.setItem("dd_nm", EDITOR); }catch(e){}
+  if(res && res.data){ lastRemoteTs = res.updated_at; applyRemote(res.data); setStatus("ok", "carregado da nuvem"); }
+  else { setStatus("saving", "primeira publicação…"); await doSave(); }
+  document.getElementById("gate").style.display = "none";
+  setInterval(pollRemote, 25000);
+}
+document.getElementById("gateForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const err = document.getElementById("gateErr");
+  err.textContent = "";
+  const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Verificando…";
+  try{ await unlock(document.getElementById("g-pw").value, document.getElementById("g-name").value); }
+  catch(ex){
+    err.textContent = ex.message === "senha_invalida" ? "Senha incorreta." : "Falha de conexão — tente novamente.";
+    btn.disabled = false; btn.textContent = "Entrar";
+  }
+});
+(function tryRestore(){
+  let pw = null, nm = "";
+  try{ pw = sessionStorage.getItem("dd_pw"); nm = sessionStorage.getItem("dd_nm")||""; }catch(e){}
+  if(pw){ document.getElementById("g-pw").value = pw; document.getElementById("g-name").value = nm;
+    unlock(pw, nm).catch(()=>{ try{sessionStorage.removeItem("dd_pw");}catch(e){} }); }
+})();
+
+suppressSave = true;
+D = baseScenario();
+SP = defaultSponsors();
+buildGrid();
+renderAll(false);
+suppressSave = false;
+</script>
+</body>
+</html>
